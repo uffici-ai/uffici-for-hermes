@@ -100,7 +100,7 @@ def test_the_plugin_holds_no_window_constant() -> None:
     import ast
     import inspect
 
-    import uffici_for_hermes.budget as budget
+    budget = inspect.getmodule(context_budget_tokens)
 
     tree = ast.parse(inspect.getsource(budget))
     numbers = [
