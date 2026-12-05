@@ -188,6 +188,16 @@
         }
       },
       "description": "OPTIONAL — absent when nobody asked and from an older companion. The correspondent sent the binding's exact handoff phrase (#3190) and the organization's members were alerted; the plugin places the instruction on the SYSTEM side beside the context's missing parts."
+    },
+    "platformFeatures": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      },
+      "description": "OPTIONAL — absent from an older companion. The platform's feature list as the companion last heard it, empty when it heard none. OPEN vocabulary: a plugin acts only on a value it knows and ignores every other."
     }
   }
 }

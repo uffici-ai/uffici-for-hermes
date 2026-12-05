@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uffici.ai/wire/v1/ops/files.folder.request.schema.json",
+  "title": "files.folder request",
+  "description": "plugin → companion, the payload of a `call` with op `files.folder`. Ask for the absolute path of the folder that belongs to the conversation of the request named — created on first use, mode 0700. Served only to a plugin whose hello declared `capabilities.conversationFolders`; any other plugin is answered `unknown_op`. The conversation is the companion's own record of the request, never the plugin's word: a request the companion holds no open request for is `not_permitted`, and a recorded conversation id that is not a UUID is refused and nothing is created.",
+  "type": "object",
+  "required": [
+    "requestId"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    }
+  }
+}

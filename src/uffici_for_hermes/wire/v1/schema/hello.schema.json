@@ -128,6 +128,10 @@
                   "maximum": 9007199254740991
                 }
               }
+            },
+            "conversationFolders": {
+              "type": "boolean",
+              "description": "Resolve every `files.download` and `files.upload` path inside the folder that belongs to the request's conversation — `<workspace>/conversations/<conversationId>/`, the conversation taken from the companion's own record of the request — and refuse any path outside it; a download by attachment lands at `<folder>/<attachmentId>-<name>`, one by Files path at `<folder>/files/<path>`, and every `localPath` on the wire is relative to the folder. Answered with `files.folder`. Honoured only when the companion's hello lists `conversationFolders`. Absent or false: today's single workspace."
             }
           }
         },
@@ -182,7 +186,7 @@
             "minLength": 1,
             "maxLength": 32
           },
-          "description": "Optional. What this companion can carry beyond the frames every v1 companion does, so a newer plugin never sends an older companion a field it would drop. `question`: a post may carry a question, which reaches the person as the question card. `redelivery`: a harness process that restarts is handed again every request its predecessor had accepted, so a plugin leaves an interrupted turn to the companion rather than resuming it itself. `tools`: the plugin may call `tools.list` and `tools.call`, and a post may carry `citations` and `activity`. `files`: the plugin may call `files.download` and `files.upload`, and `workspace` names where the files are. An absent list means none; a name the plugin does not know is ignored."
+          "description": "Optional. What this companion can carry beyond the frames every v1 companion does, so a newer plugin never sends an older companion a field it would drop. `question`: a post may carry a question, which reaches the person as the question card. `redelivery`: a harness process that restarts is handed again every request its predecessor had accepted, so a plugin leaves an interrupted turn to the companion rather than resuming it itself. `tools`: the plugin may call `tools.list` and `tools.call`, and a post may carry `citations` and `activity`. `files`: the plugin may call `files.download` and `files.upload`, and `workspace` names where the files are. An absent list means none; a name the plugin does not know is ignored. `conversationFolders`: the plugin that declared the capability of that name gets per-conversation resolution and may call `files.folder` (announced only beside `files`). `statusReport`: the plugin may call `status.report` to say its harness instance cannot answer, and why."
         },
         "workspace": {
           "type": "string",

@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "type": "hello",
+  "companionVersion": "0.30.0",
+  "features": [
+    "question",
+    "redelivery",
+    "tools",
+    "rerun",
+    "memory",
+    "files",
+    "conversationFolders",
+    "statusReport"
+  ],
+  "workspace": "/home/agent/.uffici/workspace"
+}
