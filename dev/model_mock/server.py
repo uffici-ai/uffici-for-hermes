@@ -155,6 +155,23 @@ REPORT_CANARY = "[report-canary]"
 #: Large enough that the fixture's interrupted upload (64 KiB in) drops mid-file.
 REPORT_BYTES = 256 * 1024
 
+#: 🔴 A marker a script puts in ONE message to make that turn PLAN A CHANGE (#3410): the model
+#: calls ``submit_governance_plan`` with ONE entry — ``connect_integration`` with fixed
+#: arguments — and the turn it resumes quotes what the platform answered (``needs_approval``
+#: until a person approves). The NEXT turn — the approval's wake, whose request carries the
+#: earlier plan call — runs the entry with exactly its arguments, and its resumed turn
+#: quotes the change's result. Derived from what the platform returned, never a fixed string.
+PLAN_MARKER = os.environ.get("MODEL_MOCK_PLAN_MARKER", "[plan-a-change]")
+PLAN_TOOL = "submit_governance_plan"
+PLAN_CALL_ID = "call_mock_plan"
+CHANGE_TOOL = "connect_integration"
+CHANGE_CALL_ID = "call_mock_change"
+#: The plan's one entry's arguments — the entry run after the approval sends exactly these.
+CHANGE_ARGS = {
+    "type": os.environ.get("MODEL_MOCK_PLAN_TYPE", "mcp"),
+    "name": os.environ.get("MODEL_MOCK_PLAN_NAME", "Smoke CRM"),
+}
+
 #: A document path Hermes names in a user message (``It is saved at: <path>.``).
 _PDF_PATH = re.compile(r"(/[^\s'\"]+?\.pdf)\b")
 
@@ -343,6 +360,23 @@ def _uffici_tool_result(payload: dict, call_id: str = TOOL_CALL_ID) -> str | Non
     if last is None or last.get("tool_call_id") != call_id:
         return None
     return _tool_text(last.get("content"))
+
+
+def _called_before(payload: dict, call_id: str) -> bool:
+    """Whether an assistant message in this request already made the call ``call_id``."""
+    for message in payload.get("messages") or []:
+        if not isinstance(message, dict) or message.get("role") != "assistant":
+            continue
+        for call in message.get("tool_calls") or []:
+            if isinstance(call, dict) and call.get("id") == call_id:
+                return True
+    return False
+
+
+def _last_is_user(payload: dict) -> bool:
+    """Whether the request's last message is a user message — a new turn, not a resume."""
+    messages = payload.get("messages") or []
+    return bool(messages) and isinstance(messages[-1], dict) and messages[-1].get("role") == "user"
 
 
 def _latest_call_urn(payload: dict) -> str | None:
@@ -667,6 +701,44 @@ class Handler(BaseHTTPRequestHandler):
         if reran is not None:
             text = f"{REPLY_PREFIX}rerun: {reran[:500]}"
 
+        # A governance plan (#3410): the marked turn submits it, the approval's wake runs its
+        # one entry, and each resumed turn quotes what the platform answered.
+        planned = _uffici_tool_result(payload, PLAN_CALL_ID)
+        changed = _uffici_tool_result(payload, CHANGE_CALL_ID)
+        plan_route = _tool_route(payload, PLAN_TOOL)
+        change_route = _tool_route(payload, CHANGE_TOOL)
+        nothing_resumed = (
+            answered is None
+            and tool_result is None
+            and remembered is None
+            and reran is None
+            and planned is None
+            and changed is None
+            and not uses_tool
+            and not remembers
+            and not reruns
+        )
+        plans = (
+            nothing_resumed
+            and bool(PLAN_MARKER)
+            and PLAN_MARKER in asked
+            and not _called_before(payload, PLAN_CALL_ID)
+            and plan_route is not None
+        )
+        changes = (
+            nothing_resumed
+            and not plans
+            and PLAN_MARKER not in asked
+            and _last_is_user(payload)
+            and _called_before(payload, PLAN_CALL_ID)
+            and not _called_before(payload, CHANGE_CALL_ID)
+            and change_route is not None
+        )
+        if planned is not None:
+            text = f"{REPLY_PREFIX}the plan said: {planned[:500]}"
+        if changed is not None:
+            text = f"{REPLY_PREFIX}the change said: {changed[:500]}"
+
         # Files (#2679): what reached the model as media, a file made, a file saved.
         image_media = _image_media(payload)
         pdf_media = _pdf_media(asked)
@@ -763,6 +835,8 @@ class Handler(BaseHTTPRequestHandler):
             f"rerun={reruns} rerun_result={reran is not None} "
             f"pdf_media={pdf_media} image_media={image_media} media_written={media_written} "
             f"upload_call={saves} upload_result={upload_result is not None} "
+            f"plans={plans} plan_result={planned is not None} "
+            f"changes={changes} change_result={changed is not None} "
             f"roles={','.join(str(m.get('role')) for m in (payload.get('messages') or [])[-4:])}",
             flush=True,
         )
@@ -783,6 +857,15 @@ class Handler(BaseHTTPRequestHandler):
                 {"local_path": REPORT_PATH, "to": SAVE_TO},
             )
             if saves
+            else _tool_call(
+                plan_route,
+                PLAN_TOOL,
+                PLAN_CALL_ID,
+                {"entries": [{"tool": CHANGE_TOOL, "args": CHANGE_ARGS}]},
+            )
+            if plans
+            else _tool_call(change_route, CHANGE_TOOL, CHANGE_CALL_ID, dict(CHANGE_ARGS))
+            if changes
             else None
         )
         if call is not None:
