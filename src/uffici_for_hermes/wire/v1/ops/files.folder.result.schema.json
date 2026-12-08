@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uffici.ai/wire/v1/ops/files.folder.result.schema.json",
+  "title": "files.folder result",
+  "description": "companion → plugin, the payload of the `result` answering a `files.folder`: the conversation's folder, absolute, as the companion sees it. Every `localPath` on this wire is relative to it for a plugin that declared `conversationFolders`.",
+  "type": "object",
+  "required": [
+    "path"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    }
+  }
+}

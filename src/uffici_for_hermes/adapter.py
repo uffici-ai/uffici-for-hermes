@@ -512,7 +512,6 @@ class UfficiAdapter(BasePlatformAdapter):
         # brief is handled twice — two admits, two acks — while the orphaned
         # task reconnects for the life of the process.
         await self.disconnect()
-        import asyncio
 
         try:
             address = resolve_address(self._get_env)
@@ -642,8 +641,6 @@ class UfficiAdapter(BasePlatformAdapter):
         """The harness's drift for the hello (#2406), off the gateway's loop: reading
         Hermes's gateway configuration may discover plugins. Never raises, never waits
         past its bound — a timeout reports every kind unread, never clean."""
-        import asyncio
-
         try:
             return await asyncio.wait_for(
                 asyncio.to_thread(self._drift_reader, PLATFORM_NAME),
@@ -709,8 +706,6 @@ class UfficiAdapter(BasePlatformAdapter):
 
     async def _announce_ready_when_able(self) -> None:
         """Wait for the harness, then tell the companion to start sending."""
-        import asyncio
-
         waited = 0.0
         while not self.harness_is_ready():
             if waited >= READY_TIMEOUT_SECONDS:
@@ -767,8 +762,6 @@ class UfficiAdapter(BasePlatformAdapter):
         return await super().handle_message(event)
 
     def _hello_event(self) -> Any:
-        import asyncio
-
         if self._hello_seen is None:
             self._hello_seen = asyncio.Event()
         return self._hello_seen
@@ -783,8 +776,6 @@ class UfficiAdapter(BasePlatformAdapter):
         resume: a companion slower than that to connect after a reboot answers twice,
         which is the lesser failure — never the turn left unanswered.
         """
-        import asyncio
-
         try:
             await asyncio.wait_for(self._hello_event().wait(), HELLO_WAIT_SECONDS)
         except TimeoutError:
@@ -839,8 +830,6 @@ class UfficiAdapter(BasePlatformAdapter):
         here too (``connect`` disconnects first), deliberately: it costs that bound at
         most, and on a dead wire the push fails at once.
         """
-        import asyncio
-
         flusher, task = self._log_flusher_obj, self._log_flusher
         self._log_flusher_obj = self._log_flusher = None
         if flusher is None:
@@ -1467,8 +1456,6 @@ class UfficiAdapter(BasePlatformAdapter):
         return DONE_SETTLE_SECONDS if self._posts.get(request_id, 0) else EMPTY_SETTLE_SECONDS
 
     async def _close_when_settled(self, request_id: str, outcome: ProcessingOutcome) -> None:
-        import asyncio
-
         try:
             await asyncio.sleep(self._settle_window(request_id))
             # 🔴 See BUSY_RECHECK_SECONDS: the hook that started this close is not
@@ -1689,8 +1676,13 @@ class UfficiAdapter(BasePlatformAdapter):
             # context prompt: the hint says what Uffici is, this says what the
             # organization and this place tell the agent, and neither replaces
             # the other. ``None`` (an older companion) leaves the hint alone,
-            # exactly as before.
-            channel_prompt=render_context(frame.get("context")),
+            # exactly as before. A closed send window (#3179) is placed in the
+            # same block: the agent learns before it answers that its reply will
+            # be held, and it changes only when the window closes or reopens. A request
+            # for a person (#3190) likewise: the agent tells them a member will take over.
+            channel_prompt=render_context(
+                frame.get("context"), frame.get("channelSend"), frame.get("personRequested")
+            ),
             # 🔴 False: this text is a transcript, and a member who types
             # "/stop" into a conversation must not be able to drive the harness.
             allow_gateway_control=False,
@@ -2567,8 +2559,6 @@ async def _default_connect(address: Any) -> Any:  # pragma: no cover - needs a r
 
 def _spawn(coro: Any) -> Any:
     """Run the wire loop beside the gateway."""
-    import asyncio
-
     return asyncio.ensure_future(coro)
 
 

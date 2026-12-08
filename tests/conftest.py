@@ -323,10 +323,12 @@ class BasePlatformAdapter(ABC):
         return True
 
     @abstractmethod
-    async def connect(self, *, is_reconnect: bool = False) -> bool: ...
+    async def connect(self, *, is_reconnect: bool = False) -> bool:
+        """Open the platform connection."""
 
     @abstractmethod
-    async def disconnect(self) -> None: ...
+    async def disconnect(self) -> None:
+        """Close the platform connection."""
 
     @abstractmethod
     async def send(
@@ -335,10 +337,12 @@ class BasePlatformAdapter(ABC):
         content: str,
         reply_to: Optional[str] = None,
         metadata: Optional[dict[str, Any]] = None,
-    ) -> SendResult: ...
+    ) -> SendResult:
+        """Send one message."""
 
     @abstractmethod
-    async def get_chat_info(self, chat_id: str) -> dict[str, Any]: ...
+    async def get_chat_info(self, chat_id: str) -> dict[str, Any]:
+        """Describe one chat."""
 
     async def on_processing_start(self, event: MessageEvent) -> None:  # noqa: B027 — transcribed
         """Hook called when background processing begins."""

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uffici.ai/wire/v1/ops/status.report.request.schema.json",
+  "title": "status.report request",
+  "description": "plugin → companion, the payload of a `call` with op `status.report`: whether the plugin's harness INSTANCE — the harness as installed on this machine — can answer, and when it cannot, why. Never about one turn, and no code names a harness. Accepted at any time after the hello, before or after `ready`; carries no `requestId`. On `ready: false` the companion holds every ring as it does for a plugin that has not sent `ready`, and a held ring that reaches its deadline closes upstream `error` / `no_runtime`, which the platform tells the person and counts as a missed request. `ready: true` clears it — but never stands in for the `ready` frame. The codes: `sign_in_required` — the instance is not signed in, or its sign-in expired; `machine_policy` — a policy on the machine overrides the instance; `mode_refused` — the mode the harness last reported is not the one the plugin set; `confinement_unavailable` — the instance's confinement cannot start on this machine; `drift` — the instance is no longer as the plugin configured it (its home or configuration differs from what the plugin wrote, a folder could not be made safe, a permission request reached a plugin whose settings say none may arrive, or the plugin could not name a session before its first prompt).",
+  "type": "object",
+  "required": [
+    "ready"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "ready": {
+      "type": "boolean"
+    },
+    "reason": {
+      "enum": [
+        "sign_in_required",
+        "machine_policy",
+        "mode_refused",
+        "confinement_unavailable",
+        "drift"
+      ]
+    }
+  },
+  "if": {
+    "properties": {
+      "ready": {
+        "const": false
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "reason"
+    ]
+  },
+  "else": {
+    "not": {
+      "required": [
+        "reason"
+      ]
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "type": "brief",
+  "requestId": "req_01J8ZQ7X4K2M9P0S",
+  "conversationId": "conv_01J8ZQ7X4K2M9P0Q",
+  "reason": "mentioned",
+  "cause": {
+    "entryId": "entry_3",
+    "authorId": "member_2"
+  },
+  "deadline": "2026-09-17T14:20:00Z",
+  "sinceCursor": "c0002",
+  "throughCursor": "c0003",
+  "resetSession": false,
+  "delta": [
+    {
+      "id": "entry_3",
+      "cursor": "c0003",
+      "at": "2026-09-17T14:12:00Z",
+      "author": {
+        "type": "member",
+        "id": "member_2",
+        "label": "Ana Marques",
+        "self": false
+      },
+      "kind": "message",
+      "text": "Thanks, and the Porto one?"
+    }
+  ],
+  "platformFeatures": [
+    "a-feature-this-plugin-does-not-know"
+  ]
+}
