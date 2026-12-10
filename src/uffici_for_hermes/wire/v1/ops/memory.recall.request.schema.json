@@ -29,6 +29,13 @@
       "type": "integer",
       "minimum": 1500,
       "maximum": 10000
+    },
+    "trigger": {
+      "description": "Who asked: `prefetch` \u2014 the plugin recalled before the agent answered \u2014 or `model` (the default) \u2014 the agent called its recall tool. Only what the conversation records of the recall differs. Sent only to a companion whose hello announced `recallTrigger`; an older one refuses the field.",
+      "enum": [
+        "prefetch",
+        "model"
+      ]
     }
   }
 }

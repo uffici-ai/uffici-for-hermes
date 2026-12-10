@@ -90,8 +90,14 @@ RERUN_SCHEMA: dict[str, Any] = {
 DOWNLOAD_TOOL = "uffici_download"
 UPLOAD_TOOL = "uffici_upload"
 
+#: 🔴 The plugin's four memory tools (``memory.py``'s ``TOOL_OPS``, spelled here because that
+#: module imports this one): the platform records each op as memory, never a tool call, so
+#: the post-tool hook must never report them as Hermes's either (#3509). Pinned equal to
+#: ``TOOL_OPS`` by the plugin's tests.
+MEMORY_TOOLS = frozenset({"uffici_recall", "uffici_remember", "uffici_forget", "uffici_unfold"})
+
 #: The plugin's own fixed tools: Uffici calls, recorded by the platform, never "activity".
-OWN_TOOLS = frozenset({RERUN_TOOL, DOWNLOAD_TOOL, UPLOAD_TOOL})
+OWN_TOOLS = frozenset({RERUN_TOOL, DOWNLOAD_TOOL, UPLOAD_TOOL}) | MEMORY_TOOLS
 
 #: The Hermes toolset the catalog is registered in — the platform's own name, so Hermes's
 #: implicit ``hermes-uffici`` bundle carries it (see the module docstring).

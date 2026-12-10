@@ -80,8 +80,8 @@
         "request",
         "result"
       ],
-      "validGoldens": 3,
-      "invalidGoldens": 2
+      "validGoldens": 4,
+      "invalidGoldens": 3
     },
     "memory.remember": {
       "schemas": [

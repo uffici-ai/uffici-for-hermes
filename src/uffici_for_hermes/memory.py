@@ -52,6 +52,11 @@ logger = logging.getLogger(__name__)
 #: The companion's word for "the plugin may call the four memory ops", in its hello.
 FEATURE_MEMORY = "memory"
 
+#: The companion's feature that admits a recall's ``trigger`` (#3509): only then does the
+#: prefetch say it was the plugin's, so the conversation records it as recalled before the
+#: agent answered. An older companion refuses the field, and the recall with it.
+FEATURE_RECALL_TRIGGER = "recallTrigger"
+
 #: The provider's name in Hermes's memory manager, and the label of its recall count.
 PROVIDER_NAME = "uffici"
 PROVIDER_LABEL = "Uffici"
@@ -386,8 +391,10 @@ class MemoryTools:
         available: Callable[[], bool],
         connected: Callable[[], bool],
         session_reader: Callable[[], str | None] = session_conversation,
+        recall_trigger: Callable[[], bool] = lambda: False,
     ) -> None:
         self._register_tool = register_tool
+        self._recall_trigger = recall_trigger
         self._call = call
         self._request_for = request_for
         self._available = available
@@ -564,11 +571,14 @@ class MemoryTools:
         ), 0
 
     async def _recall(self, request_id: str, query: str) -> tuple[str, int]:
-        answered = await self._call(
-            "memory.recall",
-            {"requestId": request_id, "query": query, "deadlineMs": PREFETCH_DEADLINE_MS},
-            deadline_ms=PREFETCH_DEADLINE_MS,
-        )
+        payload: dict[str, Any] = {
+            "requestId": request_id,
+            "query": query,
+            "deadlineMs": PREFETCH_DEADLINE_MS,
+        }
+        if self._recall_trigger():
+            payload["trigger"] = "prefetch"
+        answered = await self._call("memory.recall", payload, deadline_ms=PREFETCH_DEADLINE_MS)
         if not answered.ok:
             logger.warning(
                 "uffici: recall failed for request %s (%s)",

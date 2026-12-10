@@ -1026,6 +1026,20 @@ def test_the_rerun_tool_is_not_reported_as_hermess_own_activity() -> None:
     assert tools.take_extras("req-a") == {}
 
 
+def test_the_memory_tools_are_the_plugins_own_and_never_hermess_activity() -> None:
+    # 🔴 #3509: the platform records a memory op as MEMORY; reported again as Hermes's
+    # activity it would be drawn twice, once as a tool.
+    from uffici_for_hermes.memory import TOOL_OPS
+
+    assert frozenset(TOOL_OPS) == pt.MEMORY_TOOLS and pt.MEMORY_TOOLS <= pt.OWN_TOOLS
+    tools, _, _ = rerun_for(ledger={"conv-a": "req-a"})
+    with Loop() as loop:
+        tools.bind_loop(loop)
+        for name in sorted(pt.MEMORY_TOOLS):
+            in_turn("uffici", "conv-a", lambda name=name: tools.on_tool_called(name, "ok"))
+    assert tools.take_extras("req-a") == {}
+
+
 def test_the_companions_hello_decides_whether_the_rerun_tool_is_offered() -> None:
     registry = Registry()
     ctx = type("Ctx", (), {"register_tool": registry.register_tool})()
