@@ -75,7 +75,7 @@ again and replaces its key. Requirements, upgrading, uninstalling and troublesho
 the [companion's guide](https://github.com/uffici-ai/uffici-companion#install).
 
 For this plugin, `uffici setup` fetches `uffici-for-hermes.tar.gz` from the release of this
-repository your agents gateway names (else the latest), verifies its signature (held to this
+repository the companion installs (the latest stable release, or the version you name), verifies its signature (held to this
 repository's release workflow at the release's tag — the version it names must be the
 manifest's) and its checksum, and follows the install
 manifest it carries ([uffici-plugin.json](uffici-plugin.json)): it copies the plugin into
@@ -87,7 +87,7 @@ path into Hermes's environment file, and enables the plugin by name. Then restar
 gateway.
 
 To upgrade later, run `uffici upgrade` on the same machine: it moves the companion and this
-plugin to the releases your agents gateway names (else the latest) and sets Hermes's
+plugin forward to the latest stable release (or a newer one you name) and sets Hermes's
 configuration again. When Hermes runs as its
 own service (`hermes gateway install`, for Hermes's default home), it restarts it with
 `hermes gateway restart`. Otherwise it tells you to restart the gateway, because for a gateway
