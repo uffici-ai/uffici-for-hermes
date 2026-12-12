@@ -1,0 +1,81 @@
+{
+  "signInState": "signed_in",
+  "settingsInForce": {
+    "revision": 7,
+    "openAnswers": 1,
+    "lastRefused": {
+      "revision": 5,
+      "reason": "stale_revision"
+    },
+    "keys": {
+      "key0": {
+        "state": "in_force",
+        "value": "on"
+      },
+      "key1": {
+        "state": "in_force",
+        "value": "on"
+      },
+      "key2": {
+        "state": "in_force",
+        "value": "on"
+      },
+      "key3": {
+        "state": "in_force",
+        "value": "on"
+      },
+      "key4": {
+        "state": "in_force",
+        "value": "on"
+      },
+      "key5": {
+        "state": "in_force",
+        "value": "on"
+      },
+      "key6": {
+        "state": "in_force",
+        "value": "on"
+      },
+      "key7": {
+        "state": "in_force",
+        "value": "on"
+      },
+      "key8": {
+        "state": "in_force",
+        "value": "on"
+      },
+      "key9": {
+        "state": "in_force",
+        "value": "on"
+      },
+      "key10": {
+        "state": "in_force",
+        "value": "on"
+      },
+      "key11": {
+        "state": "in_force",
+        "value": "on"
+      },
+      "key12": {
+        "state": "in_force",
+        "value": "on"
+      },
+      "key13": {
+        "state": "in_force",
+        "value": "on"
+      },
+      "key14": {
+        "state": "in_force",
+        "value": "on"
+      },
+      "key15": {
+        "state": "in_force",
+        "value": "on"
+      },
+      "key16": {
+        "state": "in_force",
+        "value": "on"
+      }
+    }
+  }
+}

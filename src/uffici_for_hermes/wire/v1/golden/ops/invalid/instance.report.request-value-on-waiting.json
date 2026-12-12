@@ -1,0 +1,13 @@
+{
+  "signInState": "signed_in",
+  "settingsInForce": {
+    "revision": 1,
+    "openAnswers": 1,
+    "keys": {
+      "model": {
+        "state": "waiting",
+        "value": "gpt-5.5"
+      }
+    }
+  }
+}

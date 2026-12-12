@@ -1,0 +1,12 @@
+{
+  "signInState": "signed_in",
+  "settingsInForce": {
+    "revision": 1,
+    "keys": {
+      "model": {
+        "state": "in_force",
+        "value": "/home/miguel/work"
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "signInState": "signed_in",
+  "settingsInForce": {
+    "revision": 7,
+    "openAnswers": 1,
+    "lastRefused": {
+      "revision": 5,
+      "reason": "stale_revision"
+    },
+    "keys": {
+      "model": {
+        "state": "in_force",
+        "value": "gpt-5.5-sol"
+      },
+      "reasoningEffort": {
+        "state": "waiting"
+      },
+      "approvals": {
+        "state": "refused",
+        "reason": "not_offered",
+        "value": "never"
+      },
+      "sandbox.network": {
+        "state": "refused",
+        "reason": "companion_outdated",
+        "value": "off"
+      },
+      "writableRoots": {
+        "state": "refused",
+        "reason": "entry_refused",
+        "entries": [
+          {
+            "index": 0,
+            "state": "in_force"
+          },
+          {
+            "index": 1,
+            "state": "refused",
+            "reason": "missing"
+          },
+          {
+            "index": 2,
+            "state": "refused",
+            "reason": "denied_root"
+          }
+        ]
+      },
+      "readableRoots": {
+        "state": "in_force",
+        "entries": []
+      },
+      "futureKey": {
+        "state": "unknown_key"
+      }
+    }
+  }
+}

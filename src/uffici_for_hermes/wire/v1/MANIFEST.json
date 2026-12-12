@@ -14,7 +14,8 @@
     "post",
     "ready",
     "release",
-    "result"
+    "result",
+    "settings"
   ],
   "validGoldensByFrame": {
     "ack": 4,
@@ -22,15 +23,16 @@
     "call": 2,
     "cancel": 4,
     "done": 4,
-    "hello": 11,
+    "hello": 13,
     "opener": 2,
     "post": 3,
     "ready": 1,
     "release": 3,
-    "result": 3
+    "result": 3,
+    "settings": 2
   },
   "invalidGoldensByCloseReason": {
-    "malformed_frame": 28,
+    "malformed_frame": 32,
     "unsupported_version": 2
   },
   "invalidGoldensByCallDisposition": {
@@ -38,9 +40,9 @@
     "unknown_call": 1
   },
   "totals": {
-    "schemas": 13,
-    "valid": 47,
-    "invalid": 32
+    "schemas": 14,
+    "valid": 51,
+    "invalid": 36
   },
   "ops": {
     "logs.push": {
@@ -138,6 +140,14 @@
       ],
       "validGoldens": 4,
       "invalidGoldens": 6
+    },
+    "instance.report": {
+      "schemas": [
+        "request",
+        "result"
+      ],
+      "validGoldens": 3,
+      "invalidGoldens": 7
     }
   },
   "opsNote": "Call ops carry their own payload schemas under ops/ and goldens under golden/ops/ \u2014 not frames, so they sit outside `schemas` and `totals`. A new op adds its row here; the Go test asserts the files on disk match it exactly."

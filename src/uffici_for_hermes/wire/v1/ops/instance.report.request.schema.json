@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uffici.ai/wire/v1/ops/instance.report.request.schema.json",
+  "title": "instance.report request",
+  "description": "plugin → companion, the payload of a `call` with op `instance.report`: the instance's sign-in state and the harness settings in force, which the companion relays unread on its connect facts to the agent's page. Sent once after `ready` or the first `status.report`, and again whenever either differs from what was last sent; carries no `requestId`. Sent only to a companion whose hello lists `instanceReport`. Never the account, its plan or workspace, the organization, an address, the kind of sign-in, or a key's last characters.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "signInState"
+  ],
+  "properties": {
+    "signInState": {
+      "enum": [
+        "unknown",
+        "signed_in",
+        "not_signed_in"
+      ],
+      "description": "`unknown` until the instance's first session opens, and again after a sign-in completes."
+    },
+    "settingsInForce": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision",
+        "keys"
+      ],
+      "description": "The harness settings in force on the instance, per key, as states, closed reasons and enum values — NEVER a path, a digest of a path, a URL or free text.",
+      "properties": {
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "description": "The revision of the block in force."
+        },
+        "openAnswers": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 64,
+          "description": "The answers the plugin waits for before a restart; present only while a key is `waiting`."
+        },
+        "lastRefused": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "revision",
+            "reason"
+          ],
+          "description": "The last block the plugin refused because its revision was lower than the last it applied; absent when none was.",
+          "properties": {
+            "revision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "reason": {
+              "const": "stale_revision"
+            }
+          }
+        },
+        "keys": {
+          "type": "object",
+          "maxProperties": 16,
+          "propertyNames": {
+            "pattern": "^[a-z][A-Za-z0-9.]{0,63}$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "state": {
+                "enum": [
+                  "in_force",
+                  "waiting",
+                  "refused",
+                  "unknown_key"
+                ],
+                "description": "`in_force` — applied; `waiting` — a restart is pending; `refused` — the key runs its default, `reason` says why; `unknown_key` — the plugin's package does not know the key."
+              },
+              "reason": {
+                "enum": [
+                  "invalid",
+                  "not_offered",
+                  "no_effect",
+                  "entry_refused",
+                  "companion_outdated"
+                ],
+                "description": "Present exactly on a `refused` key."
+              },
+              "value": {
+                "type": "string",
+                "maxLength": 64,
+                "pattern": "^[A-Za-z0-9._:-]+$",
+                "description": "The value IN FORCE of an `enum` key, in every state but `waiting` and `unknown_key`."
+              },
+              "entries": {
+                "type": "array",
+                "maxItems": 8,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "index",
+                    "state"
+                  ],
+                  "description": "One entry of a path-list key, by the SAVED list's index — never the path.",
+                  "properties": {
+                    "index": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 7
+                    },
+                    "state": {
+                      "enum": [
+                        "in_force",
+                        "refused"
+                      ]
+                    },
+                    "reason": {
+                      "enum": [
+                        "missing",
+                        "not_a_folder",
+                        "denied_root",
+                        "nested",
+                        "moved"
+                      ]
+                    }
+                  },
+                  "if": {
+                    "properties": {
+                      "state": {
+                        "const": "refused"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "reason"
+                    ]
+                  },
+                  "else": {
+                    "not": {
+                      "required": [
+                        "reason"
+                      ]
+                    }
+                  }
+                },
+                "description": "A path-list key's entries, in states `in_force` and `refused`."
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "state": {
+                      "const": "refused"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "reason"
+                  ]
+                },
+                "else": {
+                  "not": {
+                    "required": [
+                      "reason"
+                    ]
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "state": {
+                      "enum": [
+                        "waiting",
+                        "unknown_key"
+                      ]
+                    }
+                  }
+                },
+                "then": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "value"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "entries"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "description": "At most 16 keys, each the state of one setting."
+        }
+      }
+    }
+  }
+}
