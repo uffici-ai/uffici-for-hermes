@@ -1,0 +1,5 @@
+{
+  "state": "refused",
+  "class": "approvals_off",
+  "instruction": "This agent is set never to ask for approval, so a command cannot run outside its sandbox. Tell the person you cannot do it this way; an agent manager can change this in the agent's settings."
+}

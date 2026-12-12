@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uffici.ai/wire/v1/ops/approvals.claim.request.schema.json",
+  "title": "approvals.claim request",
+  "description": "plugin \u2192 companion, the payload of a `call` with op `approvals.claim`. Claims an approved command at the moment the harness asks to run it: granted exactly once, from any request of the agent in this conversation; a repeat answers `consumed`. Called only when the harness is about to run that command.",
+  "type": "object",
+  "required": [
+    "requestId",
+    "approvalId"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "approvalId": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    }
+  }
+}

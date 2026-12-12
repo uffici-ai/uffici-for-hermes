@@ -148,6 +148,30 @@
       ],
       "validGoldens": 3,
       "invalidGoldens": 7
+    },
+    "approvals.open": {
+      "schemas": [
+        "request",
+        "result"
+      ],
+      "validGoldens": 4,
+      "invalidGoldens": 2
+    },
+    "approvals.read": {
+      "schemas": [
+        "request",
+        "result"
+      ],
+      "validGoldens": 3,
+      "invalidGoldens": 2
+    },
+    "approvals.claim": {
+      "schemas": [
+        "request",
+        "result"
+      ],
+      "validGoldens": 4,
+      "invalidGoldens": 2
     }
   },
   "opsNote": "Call ops carry their own payload schemas under ops/ and goldens under golden/ops/ \u2014 not frames, so they sit outside `schemas` and `totals`. A new op adds its row here; the Go test asserts the files on disk match it exactly."

@@ -1,0 +1,4 @@
+{
+  "state": "usable",
+  "action": "npm install --save-dev vitest"
+}

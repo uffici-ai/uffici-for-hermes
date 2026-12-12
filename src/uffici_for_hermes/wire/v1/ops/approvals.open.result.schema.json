@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uffici.ai/wire/v1/ops/approvals.open.result.schema.json",
+  "title": "approvals.open result",
+  "description": "companion \u2192 plugin, the payload of the `result` answering an `approvals.open`: `opened` (a new approval, its id and the sentence the agent relays), `already_open` (one is still pending in this conversation \u2014 its id, whether it is the same action, the sentence) or `refused` (a class and the sentence). The agent relays `instruction` and, unless refused, ends its turn: it is rung again when a person answers.",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "state",
+        "approvalId",
+        "instruction"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "const": "opened"
+        },
+        "approvalId": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        },
+        "instruction": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "state",
+        "approvalId",
+        "sameAction",
+        "instruction"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "const": "already_open"
+        },
+        "approvalId": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        },
+        "sameAction": {
+          "type": "boolean"
+        },
+        "instruction": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "state",
+        "class",
+        "instruction"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "const": "refused"
+        },
+        "class": {
+          "enum": [
+            "terms_overdue",
+            "approvals_off",
+            "invalid_action",
+            "action_too_long",
+            "ask_unavailable"
+          ]
+        },
+        "instruction": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        }
+      }
+    }
+  ]
+}

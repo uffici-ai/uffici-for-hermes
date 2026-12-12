@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uffici.ai/wire/v1/ops/approvals.read.request.schema.json",
+  "title": "approvals.read request",
+  "description": "plugin \u2192 companion, the payload of a `call` with op `approvals.read`. Reads an approval the agent opened in this conversation, from any request of the agent there. Changes nothing.",
+  "type": "object",
+  "required": [
+    "requestId",
+    "approvalId"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "approvalId": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    }
+  }
+}

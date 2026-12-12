@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uffici.ai/wire/v1/ops/approvals.open.request.schema.json",
+  "title": "approvals.open request",
+  "description": "plugin \u2192 companion, the payload of a `call` with op `approvals.open`. Asks a person to approve the harness's own command, on the request being answered. `action` is the command's text exactly as it will run \u2014 tenant content the companion never logs; the platform refuses one that is empty, not well-formed or longer than 8,192 code points, so the plugin checks that bound before it sends.",
+  "type": "object",
+  "required": [
+    "requestId",
+    "kind",
+    "action"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "kind": {
+      "enum": [
+        "harness_command"
+      ]
+    },
+    "action": {
+      "type": "string"
+    }
+  }
+}
