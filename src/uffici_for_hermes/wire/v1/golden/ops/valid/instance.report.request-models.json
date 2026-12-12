@@ -1,0 +1,21 @@
+{
+  "signInState": "signed_in",
+  "models": [
+    {
+      "id": "gpt-6.2-sol",
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "ultra"
+      ]
+    },
+    {
+      "id": "gpt-6-luna",
+      "efforts": [
+        "low",
+        "medium"
+      ]
+    }
+  ]
+}

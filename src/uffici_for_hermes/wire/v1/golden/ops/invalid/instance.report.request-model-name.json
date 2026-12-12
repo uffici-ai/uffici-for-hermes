@@ -1,0 +1,12 @@
+{
+  "signInState": "signed_in",
+  "models": [
+    {
+      "id": "gpt-6.2-sol",
+      "name": "GPT-6.2 Sol",
+      "efforts": [
+        "low"
+      ]
+    }
+  ]
+}

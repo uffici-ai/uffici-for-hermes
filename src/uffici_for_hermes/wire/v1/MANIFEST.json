@@ -146,8 +146,8 @@
         "request",
         "result"
       ],
-      "validGoldens": 3,
-      "invalidGoldens": 7
+      "validGoldens": 4,
+      "invalidGoldens": 9
     },
     "approvals.open": {
       "schemas": [

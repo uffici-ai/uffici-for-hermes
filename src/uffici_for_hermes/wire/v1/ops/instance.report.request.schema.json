@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://uffici.ai/wire/v1/ops/instance.report.request.schema.json",
   "title": "instance.report request",
-  "description": "plugin → companion, the payload of a `call` with op `instance.report`: the instance's sign-in state and the harness settings in force, which the companion relays unread on its connect facts to the agent's page. Sent once after `ready` or the first `status.report`, and again whenever either differs from what was last sent; carries no `requestId`. Sent only to a companion whose hello lists `instanceReport`. Never the account, its plan or workspace, the organization, an address, the kind of sign-in, or a key's last characters.",
+  "description": "plugin → companion, the payload of a `call` with op `instance.report`: the instance's sign-in state, the harness settings in force and the harness's model catalog, which the companion relays unread on its connect facts to the agent's page. Sent once after `ready` or the first `status.report`, and again whenever either differs from what was last sent; carries no `requestId`. Sent only to a companion whose hello lists `instanceReport`. Never the account, its plan or workspace, the organization, an address, the kind of sign-in, or a key's last characters.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -204,6 +204,38 @@
             ]
           },
           "description": "At most 16 keys, each the state of one setting."
+        }
+      }
+    },
+    "models": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "description": "The models the harness offers for its own sign-in, in the harness's order, each with its reasoning efforts — ids and effort tokens only, NEVER a display name, a description or other text the harness's vendor wrote. Sent only to a companion whose hello lists `instanceModels`, which relays it unread.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "efforts"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9._:-]+$",
+            "description": "The model's id, as the harness names it."
+          },
+          "efforts": {
+            "type": "array",
+            "maxItems": 8,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z]{1,16}$"
+            },
+            "description": "The model's reasoning efforts, in the harness's order; empty when it names none."
+          }
         }
       }
     }
