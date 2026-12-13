@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://uffici.ai/wire/v1/ops/instance.report.request.schema.json",
   "title": "instance.report request",
-  "description": "plugin → companion, the payload of a `call` with op `instance.report`: the instance's sign-in state, the harness settings in force and the harness's model catalog, which the companion relays unread on its connect facts to the agent's page. Sent once after `ready` or the first `status.report`, and again whenever either differs from what was last sent; carries no `requestId`. Sent only to a companion whose hello lists `instanceReport`. Never the account, its plan or workspace, the organization, an address, the kind of sign-in, or a key's last characters.",
+  "description": "plugin → companion, the payload of a `call` with op `instance.report`: the instance's sign-in state, the harness settings in force and the harness's model catalog, which the companion relays unread on its connect facts to the agent's page. Sent once after `ready` or the first `status.report`, again whenever any of it differs from what was last sent, and once for every `refresh` frame — even when nothing changed; carries no `requestId`. Sent only to a companion whose hello lists `instanceReport`. Never the account, its plan or workspace, the organization, an address, the kind of sign-in, or a key's last characters.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -236,6 +236,23 @@
             },
             "description": "The model's reasoning efforts, in the harness's order; empty when it names none."
           }
+        }
+      }
+    },
+    "catalogRefresh": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Present when the plugin answers `refresh` frames, sent only to a companion whose hello lists `catalogRefresh`, which relays it unread. `answered` is the last refresh id the plugin answered and `changed` whether its own catalog changed with that answer, both kept on every later report.",
+      "properties": {
+        "answered": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991,
+          "description": "The `refreshId` of the last `refresh` frame the plugin answered."
+        },
+        "changed": {
+          "type": "boolean",
+          "description": "Whether the plugin's own catalog changed between the refresh's arrival and its answer."
         }
       }
     }
