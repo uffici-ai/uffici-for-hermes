@@ -212,6 +212,12 @@
           "maxLength": 4096,
           "description": "Optional, sent beside the `files` feature. The workspace's absolute path AS THE COMPANION SEES IT: every `localPath` on this wire is relative to it. A plugin sharing the companion's filesystem joins the two; in a pod, the shared volume is mounted at the same path in both containers."
         },
+        "organizationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Optional. The organization the agent stands in, an opaque id: the one the companion's workspace was last used under, else the platform's newest answer; absent when the companion knows none. A plugin that recorded another organization for its harness instance clears that instance before it answers a brief; an absent id is no change."
+        },
         "harnessSettings": {
           "type": "object",
           "required": [

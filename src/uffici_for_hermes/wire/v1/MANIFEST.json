@@ -24,7 +24,7 @@
     "call": 2,
     "cancel": 4,
     "done": 4,
-    "hello": 13,
+    "hello": 14,
     "opener": 2,
     "post": 3,
     "ready": 1,
@@ -34,7 +34,7 @@
     "settings": 2
   },
   "invalidGoldensByCloseReason": {
-    "malformed_frame": 33,
+    "malformed_frame": 34,
     "unsupported_version": 2
   },
   "invalidGoldensByCallDisposition": {
@@ -43,8 +43,8 @@
   },
   "totals": {
     "schemas": 15,
-    "valid": 52,
-    "invalid": 37
+    "valid": 53,
+    "invalid": 38
   },
   "ops": {
     "logs.push": {

@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "type": "hello",
+  "companionVersion": "0.27.0",
+  "features": [
+    "question",
+    "redelivery",
+    "files",
+    "reconcile"
+  ],
+  "workspace": "/home/agent/.uffici/workspace",
+  "organizationId": "5e2a9d1c-3b7f-4a8e-b6c2-9f1d4e7a2b5c"
+}
