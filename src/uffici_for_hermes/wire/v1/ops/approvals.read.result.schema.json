@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uffici.ai/wire/v1/ops/approvals.read.result.schema.json",
+  "title": "approvals.read result",
+  "description": "companion \u2192 plugin, the payload of the `result` answering an `approvals.read`: `usable` with the approved `action`, or a state alone \u2014 `pending`, `consumed`, `expired`, `denied` or `not_found`. The action is the only place its text comes back; the companion never logs it.",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "state",
+        "action"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "const": "usable"
+        },
+        "action": {
+          "type": "string"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "state"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "const": "pending"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "state"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "const": "consumed"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "state"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "const": "expired"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "state"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "const": "denied"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "state"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "const": "not_found"
+        }
+      }
+    }
+  ]
+}

@@ -80,6 +80,7 @@ def memory_for(
     available: bool = True,
     connected: bool = True,
     session: Any = None,
+    recall_trigger: bool = False,
 ) -> tuple[MemoryTools, Registry, Tunnel, dict[str, str]]:
     registry = registry or Registry()
     tunnel = tunnel or Tunnel()
@@ -92,6 +93,7 @@ def memory_for(
         available=lambda: flags["available"],
         connected=lambda: flags["connected"],
         session_reader=session or (lambda: CONVERSATION),
+        recall_trigger=lambda: recall_trigger,
     )
     tools.flags = flags  # type: ignore[attr-defined]
     return tools, registry, tunnel, ledger
@@ -178,6 +180,32 @@ def test_prefetch_recalls_on_the_turns_request_inside_the_plugins_deadline(loop_
         "query": "When is Lisbon invoiced?",
         "deadlineMs": PREFETCH_DEADLINE_MS,
     }
+
+
+def test_the_prefetch_says_it_was_the_plugins_only_to_a_companion_that_announced_it(
+    loop_thread,
+) -> None:
+    # 🔴 #3509: `trigger` rides only when the hello listed `recallTrigger` — an older
+    # companion's schema refuses the field and the whole recall with it.
+    for announced in (True, False):
+        tools, _registry, tunnel, _ = memory_for(recall_trigger=announced)
+        tools.bind_loop(loop_thread)
+        tools.prefetch(CONVERSATION, "When is Lisbon invoiced?")
+        payload = tunnel.calls[0][1]
+        assert ("trigger" in payload) is announced
+        if announced:
+            assert payload["trigger"] == "prefetch"
+            assert set(payload) <= set(request_schema("memory.recall")["properties"])
+
+
+def test_the_model_s_own_recall_names_no_trigger(loop_thread) -> None:
+    tools, registry, tunnel, _ = memory_for(recall_trigger=True)
+    tools.bind_loop(loop_thread)
+    tools.sync()
+    handler = registry.tools["uffici_recall"]["handler"]
+    set_session_vars("uffici", CONVERSATION)
+    handler({"query": "Lisbon"})
+    assert "trigger" not in tunnel.calls[0][1]
 
 
 def test_the_prefetch_budget_sits_inside_hermess_bound() -> None:

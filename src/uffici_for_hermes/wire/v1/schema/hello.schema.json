@@ -108,6 +108,16 @@
                 "maxLength": 64
               },
               "description": "The harness's settings that keep a memory of its own beside Uffici's, by key (for Hermes: `memory.memory_enabled`, `memory.user_profile_enabled` still on, or `memory.provider` naming another provider)."
+            },
+            "instance": {
+              "type": "array",
+              "maxItems": 16,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,31}$"
+              },
+              "description": "A dedicated instance's own drift, by code (#3421): what the plugin's drift check read at this start, plus what it recorded while running — a closed list each harness package defines. Codes only — never a path, a file name or a setting's value."
             }
           }
         },
@@ -132,6 +142,10 @@
             "conversationFolders": {
               "type": "boolean",
               "description": "Resolve every `files.download` and `files.upload` path inside the folder that belongs to the request's conversation — `<workspace>/conversations/<conversationId>/`, the conversation taken from the companion's own record of the request — and refuse any path outside it; a download by attachment lands at `<folder>/<attachmentId>-<name>`, one by Files path at `<folder>/files/<path>`, and every `localPath` on the wire is relative to the folder. Answered with `files.folder`. Honoured only when the companion's hello lists `conversationFolders`. Absent or false: today's single workspace."
+            },
+            "harnessSettings": {
+              "type": "object",
+              "description": "Relay the agent's harness settings, as Uffici saved them, to this plugin: the companion's hello then carries `harnessSettings` once the block is known, and a `settings` frame follows every block that changes. The companion never reads a key of it. An empty object; any key inside it is ignored. Absent: the plugin is sent neither the field nor the frame."
             }
           }
         },
@@ -151,6 +165,20 @@
             "supported": {
               "type": "boolean",
               "description": "Whether `harnessVersion` is inside `range`. ABSENT when the plugin could not read the harness's version — the doctor then says so rather than guessing either way."
+            }
+          }
+        },
+        "instance": {
+          "type": "object",
+          "description": "Optional, sent on every hello and gated on nothing. The instance's facts as the plugin knows them, relayed by the companion to the agent's page and never read by it: `model`, the model id the instance runs (at most 64 characters matching `^[A-Za-z0-9._:-]+$`, left out when the plugin cannot name one), and `adapterVersion`, the harness adapter's version (at most 32 characters matching `^[0-9A-Za-z.+-]+$`). The bounds are enforced downstream by DROPPING a value outside them, never by refusing the hello; any other key inside `instance` is dropped by the companion. Never the account, its plan or workspace, the organization, an address or the kind of sign-in.",
+          "properties": {
+            "model": {
+              "type": "string",
+              "description": "The model id the instance runs."
+            },
+            "adapterVersion": {
+              "type": "string",
+              "description": "The harness adapter's version."
             }
           }
         }
@@ -186,13 +214,51 @@
             "minLength": 1,
             "maxLength": 32
           },
-          "description": "Optional. What this companion can carry beyond the frames every v1 companion does, so a newer plugin never sends an older companion a field it would drop. `question`: a post may carry a question, which reaches the person as the question card. `redelivery`: a harness process that restarts is handed again every request its predecessor had accepted, so a plugin leaves an interrupted turn to the companion rather than resuming it itself. `tools`: the plugin may call `tools.list` and `tools.call`, and a post may carry `citations` and `activity`. `files`: the plugin may call `files.download` and `files.upload`, and `workspace` names where the files are. An absent list means none; a name the plugin does not know is ignored. `conversationFolders`: the plugin that declared the capability of that name gets per-conversation resolution and may call `files.folder` (announced only beside `files`). `statusReport`: the plugin may call `status.report` to say its harness instance cannot answer, and why."
+          "description": "Optional. What this companion can carry beyond the frames every v1 companion does, so a newer plugin never sends an older companion a field it would drop. `question`: a post may carry a question, which reaches the person as the question card. `redelivery`: a harness process that restarts is handed again every request its predecessor had accepted, so a plugin leaves an interrupted turn to the companion rather than resuming it itself. `tools`: the plugin may call `tools.list` and `tools.call`, and a post may carry `citations` and `activity`. `files`: the plugin may call `files.download` and `files.upload`, and `workspace` names where the files are. An absent list means none; a name the plugin does not know is ignored. `conversationFolders`: the plugin that declared the capability of that name gets per-conversation resolution and may call `files.folder` (announced only beside `files`). `statusReport`: the plugin may call `status.report` to say its harness instance cannot answer, and why. `statusDetail`: a `status.report` may carry `detail` (announced only beside `statusReport`); a companion without it refuses the field. `recallTrigger`: a `memory.recall` may carry `trigger` (announced only beside `memory`); a companion without it refuses the field. `harnessSettings`: the companion relays the agent's harness settings — `harnessSettings` on this hello once known, and a `settings` frame for each change (announced only to a plugin that declared the capability of that name). `instanceReport`: the plugin may call `instance.report` to report its sign-in state and the settings in force. `instanceModels`: an `instance.report` may carry `models`, the harness's model catalog (announced only beside `instanceReport`); a companion without it refuses the field. `catalogRefresh`: the companion relays a `refresh` frame each time Uffici asks the machine to read its model catalog again, and an `instance.report` may carry `catalogRefresh` (announced only beside `instanceModels`); a companion without it refuses the field. `reconcile`: the plugin may call `conversations.status` and `files.remove_folder`, to learn which of its conversations were deleted for good or are no longer the agent's and remove their working folders (announced only when both are served). `approvals`: the plugin may call `approvals.open`, `approvals.read` and `approvals.claim` to ask a person to approve its harness's own command and claim the grant once."
         },
         "workspace": {
           "type": "string",
           "minLength": 1,
           "maxLength": 4096,
           "description": "Optional, sent beside the `files` feature. The workspace's absolute path AS THE COMPANION SEES IT: every `localPath` on this wire is relative to it. A plugin sharing the companion's filesystem joins the two; in a pod, the shared volume is mounted at the same path in both containers."
+        },
+        "organizationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Optional. The organization the agent stands in, an opaque id: the one the companion's workspace was last used under, else the platform's newest answer; absent when the companion knows none. A plugin that recorded another organization for its harness instance clears that instance before it answers a brief; an absent id is no change."
+        },
+        "harnessSettings": {
+          "type": "object",
+          "required": [
+            "agentId",
+            "organizationId",
+            "revision",
+            "settings"
+          ],
+          "description": "Optional, sent only to a plugin that declared `capabilities.harnessSettings` and only once the companion knows a block: the latest harness settings Uffici saved for this agent, built at the moment this hello is sent. The companion checks that `settings` is an object and relays the rest unread; the plugin validates it. A block that changes after this hello arrives as a `settings` frame.",
+          "properties": {
+            "agentId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The agent the block belongs to, an opaque id."
+            },
+            "organizationId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The agent's organization when the block was read, an opaque id."
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991,
+              "description": "The block's revision; a higher one replaces a lower one."
+            },
+            "settings": {
+              "type": "object",
+              "description": "The block: every key the agent's kind declares, `{}` for a kind with none. Never read by the companion, never written to its disk or a log line."
+            }
+          }
         }
       }
     }

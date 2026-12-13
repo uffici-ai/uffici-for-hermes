@@ -48,7 +48,14 @@ from .files import (
 )
 from .hint import PLATFORM_HINT
 from .log_shipping import LogFlusher, UfficiLogHandler, install, shared_handler
-from .memory import FEATURE_MEMORY, MemoryTools, publish, report_memory_drift, withdraw
+from .memory import (
+    FEATURE_MEMORY,
+    FEATURE_RECALL_TRIGGER,
+    MemoryTools,
+    publish,
+    report_memory_drift,
+    withdraw,
+)
 from .platform_tools import FEATURE_TOOLS, FEATURE_TOOLS_RERUN, PlatformTools, on_post_tool_call
 from .render import cause_author, render_context_changed, render_entries, render_reason
 from .support import SUPPORTED_RANGE, harness_support
@@ -486,6 +493,7 @@ class UfficiAdapter(BasePlatformAdapter):
             call=self._calls.call,
             request_for=self._open_request.get,
             available=lambda: FEATURE_MEMORY in self._companion_features,
+            recall_trigger=lambda: FEATURE_RECALL_TRIGGER in self._companion_features,
             # Read from Hermes's prefetch thread: never CREATE the event there.
             # One read: `disconnect` may reset it to None on the loop between two.
             connected=lambda: (seen := self._hello_seen) is not None and seen.is_set(),

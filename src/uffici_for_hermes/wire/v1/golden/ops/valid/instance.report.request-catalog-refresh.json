@@ -1,0 +1,17 @@
+{
+  "signInState": "signed_in",
+  "models": [
+    {
+      "id": "gpt-6.2-sol",
+      "efforts": [
+        "low",
+        "medium",
+        "high"
+      ]
+    }
+  ],
+  "catalogRefresh": {
+    "answered": 7,
+    "changed": false
+  }
+}

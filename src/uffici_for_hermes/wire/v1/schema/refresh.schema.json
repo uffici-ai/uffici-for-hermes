@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uffici.ai/wire/v1/refresh.schema.json",
+  "title": "Refresh",
+  "description": "companion → plugin. A person asked the agent's machine to read its harness's model catalog again: the plugin reads it the way it did at start, with no prompt and no model call, and answers with an `instance.report` whose `catalogRefresh.answered` is this `refreshId` — sent even when the catalog is unchanged. Relayed unread, only by a companion whose hello lists `catalogRefresh`, and only to a plugin whose last `instance.report` carried `catalogRefresh`. Never answered on this wire; a plugin that predates it ignores an unknown frame type.",
+  "type": "object",
+  "required": [
+    "v",
+    "type",
+    "refreshId"
+  ],
+  "properties": {
+    "v": {
+      "const": 1,
+      "description": "Protocol version. A shape change is a new version, never an edit of v1 in place."
+    },
+    "type": {
+      "const": "refresh"
+    },
+    "refreshId": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991,
+      "description": "The refresh asked for; a higher one is a later ask. The answer carries it back unchanged."
+    }
+  }
+}

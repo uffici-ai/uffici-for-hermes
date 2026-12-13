@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uffici.ai/wire/v1/ops/approvals.claim.result.schema.json",
+  "title": "approvals.claim result",
+  "description": "companion \u2192 plugin, the payload of the `result` answering an `approvals.claim`: `granted` with the `action` (run exactly that, once), `refused` with a class (`terms_overdue`, `approvals_off`) and the sentence the agent relays, or a state alone \u2014 `pending`, `consumed`, `expired`, `denied` or `not_found`. A claim whose answer is lost has spent the grant.",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "state",
+        "action"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "const": "granted"
+        },
+        "action": {
+          "type": "string"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "state",
+        "class",
+        "instruction"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "const": "refused"
+        },
+        "class": {
+          "enum": [
+            "terms_overdue",
+            "approvals_off"
+          ]
+        },
+        "instruction": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "state"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "const": "pending"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "state"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "const": "consumed"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "state"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "const": "expired"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "state"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "const": "denied"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "state"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "const": "not_found"
+        }
+      }
+    }
+  ]
+}

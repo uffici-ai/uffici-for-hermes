@@ -1,0 +1,54 @@
+{
+  "signInState": "signed_in",
+  "settingsInForce": {
+    "revision": 7,
+    "openAnswers": 1,
+    "lastRefused": {
+      "revision": 5,
+      "reason": "stale_revision"
+    },
+    "keys": {
+      "writableRoots": {
+        "state": "in_force",
+        "entries": [
+          {
+            "index": 0,
+            "state": "in_force"
+          },
+          {
+            "index": 1,
+            "state": "in_force"
+          },
+          {
+            "index": 2,
+            "state": "in_force"
+          },
+          {
+            "index": 3,
+            "state": "in_force"
+          },
+          {
+            "index": 4,
+            "state": "in_force"
+          },
+          {
+            "index": 5,
+            "state": "in_force"
+          },
+          {
+            "index": 6,
+            "state": "in_force"
+          },
+          {
+            "index": 7,
+            "state": "in_force"
+          },
+          {
+            "index": 0,
+            "state": "in_force"
+          }
+        ]
+      }
+    }
+  }
+}

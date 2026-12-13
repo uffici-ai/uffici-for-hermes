@@ -12,12 +12,14 @@ import json
 
 from uffici_for_hermes.wire import WIRE_V1
 
-#: Eleven frame types plus the entry and the brief's context. `ready` joined them in
+#: Thirteen frame types plus the entry and the brief's context. `ready` joined them in
 #: #2014 (a plugin is connected before its harness can answer); `call` and `result`
 #: in #2028, the generic tunnel that keeps new platform operations off the wire's
 #: version; `context` in #2331, the place's context every brief carries; `release` in
-#: #2356, a card's lane pass ending.
-EXPECTED_SCHEMAS = 13
+#: #2356, a card's lane pass ending; `settings` in #3433, the harness settings relayed;
+#: `refresh` in #3606, a model catalog refresh (sent only to a plugin that reports it can
+#: answer one, which this plugin does not).
+EXPECTED_SCHEMAS = 15
 
 
 def test_wire_v1_resolves_to_a_real_directory() -> None:

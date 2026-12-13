@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uffici.ai/wire/v1/ops/instance.report.result.schema.json",
+  "title": "instance.report result",
+  "description": "companion → plugin, the payload of the `result` answering an `instance.report`: empty. The report is taken.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {}
+}

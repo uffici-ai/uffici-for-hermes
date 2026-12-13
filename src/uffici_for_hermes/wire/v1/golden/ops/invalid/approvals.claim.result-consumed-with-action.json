@@ -1,0 +1,4 @@
+{
+  "state": "consumed",
+  "action": "npm install --save-dev vitest"
+}

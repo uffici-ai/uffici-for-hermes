@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "type": "hello",
+  "harness": "example-harness",
+  "harnessVersion": "1.0.0",
+  "pluginVersion": "0.1.0",
+  "token": "test-wire-token-example-not-a-secret-0000",
+  "contextBudgetTokens": 48000,
+  "processId": "7f3c9a1e5b2d4c60a8e1f0b3d2c4e6a9",
+  "drift": {
+    "instance": [
+      "config_hash",
+      "permission_request"
+    ]
+  }
+}

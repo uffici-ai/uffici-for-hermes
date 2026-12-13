@@ -20,6 +20,11 @@
         "confinement_unavailable",
         "drift"
       ]
+    },
+    "detail": {
+      "description": "Optional, only beside `reason`: WHICH part of the instance is at fault, as one word of the plugin's own closed vocabulary (for `drift`, its drift kind, such as `unknown_file` or `config_hash`) — never a file name, a path or anything a person wrote. The companion keeps it for `uffici doctor` and never interprets it.",
+      "type": "string",
+      "pattern": "^[a-z][a-z_]{0,31}$"
     }
   },
   "if": {
@@ -36,8 +41,17 @@
   },
   "else": {
     "not": {
-      "required": [
-        "reason"
+      "anyOf": [
+        {
+          "required": [
+            "reason"
+          ]
+        },
+        {
+          "required": [
+            "detail"
+          ]
+        }
       ]
     }
   }
