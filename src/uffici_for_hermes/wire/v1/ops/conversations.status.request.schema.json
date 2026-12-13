@@ -1,0 +1,23 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "https://uffici.ai/wire/v1/ops/conversations.status.request.schema.json",
+	"title": "conversations.status request",
+	"description": "plugin → companion, the payload of a `call` with op `conversations.status`: which of the conversations this plugin holds sessions for are still live, in the Trash, deleted for good (`purged`), no longer this agent's (`left`), or unknown. Served only beside `files.remove_folder`, to a plugin told `reconcile`. At most 200 ids a call; each a canonical lower-case UUID. The companion asks Uffici and returns its answer unread; an answer it could not get is the op's `upstream_failed` error, which the plugin reads as `unknown` for every id.",
+	"type": "object",
+	"required": [
+		"conversationIds"
+	],
+	"additionalProperties": false,
+	"properties": {
+		"conversationIds": {
+			"type": "array",
+			"minItems": 1,
+			"maxItems": 200,
+			"uniqueItems": true,
+			"items": {
+				"type": "string",
+				"pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+			}
+		}
+	}
+}

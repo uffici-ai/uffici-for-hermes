@@ -1,0 +1,43 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "https://uffici.ai/wire/v1/ops/files.remove_folder.result.schema.json",
+	"title": "files.remove_folder result",
+	"description": "companion → plugin, the payload of the `result` answering a `files.remove_folder`. `removed: true` when the folder is gone — a folder already gone included. Otherwise `reason`: `invalid_id` (not a canonical lower-case UUID), `request_open` (the companion holds an open request for that conversation), `not_removable` (Uffici does not say `purged` or `left`, or the folder is not a directory of its own), `unavailable` (Uffici could not be asked, or the removal failed). A plugin tries again on its next pass.",
+	"type": "object",
+	"required": [
+		"removed"
+	],
+	"additionalProperties": false,
+	"properties": {
+		"removed": {
+			"type": "boolean"
+		},
+		"reason": {
+			"enum": [
+				"invalid_id",
+				"request_open",
+				"not_removable",
+				"unavailable"
+			]
+		}
+	},
+	"if": {
+		"properties": {
+			"removed": {
+				"const": true
+			}
+		}
+	},
+	"then": {
+		"not": {
+			"required": [
+				"reason"
+			]
+		}
+	},
+	"else": {
+		"required": [
+			"reason"
+		]
+	}
+}

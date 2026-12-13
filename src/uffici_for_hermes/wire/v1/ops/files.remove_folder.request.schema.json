@@ -1,0 +1,17 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "https://uffici.ai/wire/v1/ops/files.remove_folder.request.schema.json",
+	"title": "files.remove_folder request",
+	"description": "plugin → companion, the payload of a `call` with op `files.remove_folder`: remove the working folder of one conversation, `<workspace>/conversations/<conversationId>/`, and nothing else. Served only to a plugin told `reconcile`. The companion never acts on the plugin's word: it refuses an id that is not a canonical lower-case UUID, refuses while it holds an open request for that conversation, and asks Uffici itself for that conversation's status, removing only when the answer is `purged` or `left`.",
+	"type": "object",
+	"required": [
+		"conversationId"
+	],
+	"additionalProperties": false,
+	"properties": {
+		"conversationId": {
+			"type": "string",
+			"maxLength": 200
+		}
+	}
+}
