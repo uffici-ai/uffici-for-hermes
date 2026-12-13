@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "The committed expectation for wire/v1. The companion's Go test asserts the goldens on disk match these counts exactly, so a golden added or deleted without updating this file fails \u2014 which is what stops the golden set from quietly thinning out.",
+  "note": "The committed expectation for wire/v1. The companion's Go test asserts the goldens on disk match these counts exactly, so a golden added or deleted without updating this file fails — which is what stops the golden set from quietly thinning out.",
   "schemas": [
     "ack",
     "brief",
@@ -24,7 +24,7 @@
     "call": 2,
     "cancel": 4,
     "done": 4,
-    "hello": 14,
+    "hello": 15,
     "opener": 2,
     "post": 3,
     "ready": 1,
@@ -34,7 +34,7 @@
     "settings": 2
   },
   "invalidGoldensByCloseReason": {
-    "malformed_frame": 34,
+    "malformed_frame": 36,
     "unsupported_version": 2
   },
   "invalidGoldensByCallDisposition": {
@@ -43,8 +43,8 @@
   },
   "totals": {
     "schemas": 15,
-    "valid": 53,
-    "invalid": 38
+    "valid": 54,
+    "invalid": 40
   },
   "ops": {
     "logs.push": {
@@ -192,5 +192,5 @@
       "invalidGoldens": 3
     }
   },
-  "opsNote": "Call ops carry their own payload schemas under ops/ and goldens under golden/ops/ \u2014 not frames, so they sit outside `schemas` and `totals`. A new op adds its row here; the Go test asserts the files on disk match it exactly."
+  "opsNote": "Call ops carry their own payload schemas under ops/ and goldens under golden/ops/ — not frames, so they sit outside `schemas` and `totals`. A new op adds its row here; the Go test asserts the files on disk match it exactly."
 }

@@ -108,6 +108,16 @@
                 "maxLength": 64
               },
               "description": "The harness's settings that keep a memory of its own beside Uffici's, by key (for Hermes: `memory.memory_enabled`, `memory.user_profile_enabled` still on, or `memory.provider` naming another provider)."
+            },
+            "instance": {
+              "type": "array",
+              "maxItems": 16,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,31}$"
+              },
+              "description": "A dedicated instance's own drift, by code (#3421): what the plugin's drift check read at this start, plus what it recorded while running — a closed list each harness package defines. Codes only — never a path, a file name or a setting's value."
             }
           }
         },
