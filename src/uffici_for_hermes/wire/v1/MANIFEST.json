@@ -24,7 +24,7 @@
     "call": 2,
     "cancel": 4,
     "done": 4,
-    "hello": 15,
+    "hello": 16,
     "opener": 2,
     "post": 3,
     "ready": 1,
@@ -43,7 +43,7 @@
   },
   "totals": {
     "schemas": 15,
-    "valid": 54,
+    "valid": 55,
     "invalid": 40
   },
   "ops": {
