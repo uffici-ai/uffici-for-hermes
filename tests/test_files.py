@@ -350,6 +350,7 @@ def test_a_refused_upload_becomes_a_note_naming_the_file(workspace: Path, tmp_pa
     ("answer", "reason"),
     [
         (refused("upstream_failed", "transfer_denied"), "may not share files"),
+        (refused("upstream_failed", "file_refused"), "file rules do not accept it"),
         (refused("timed_out"), "did not finish in time"),
         (refused("upstream_failed"), fm.NOT_ATTACHED_DEFAULT),
         (CallResult(call_id="c", payload={"path": "/x", "size": 1}), fm.NOT_ATTACHED_DEFAULT),
