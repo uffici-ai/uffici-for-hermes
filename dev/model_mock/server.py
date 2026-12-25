@@ -18,6 +18,7 @@ import contextlib
 import json
 import os
 import re
+import socketserver
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -898,9 +899,23 @@ class Handler(BaseHTTPRequestHandler):
         return
 
 
+class MockServer(ThreadingHTTPServer):
+    """Binds without `HTTPServer`'s reverse lookup of its own address, which this mock never
+    reads and which holds every start for as long as a silent resolver takes (#3771).
+    """
+
+    def server_bind(self) -> None:
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
+
+
+def make_server(port: int) -> MockServer:
+    return MockServer(("0.0.0.0", port), Handler)  # noqa: S104
+
+
 def main() -> None:
     port = int(os.environ.get("MODEL_MOCK_PORT", "8080"))
-    ThreadingHTTPServer(("0.0.0.0", port), Handler).serve_forever()  # noqa: S104
+    make_server(port).serve_forever()
 
 
 if __name__ == "__main__":

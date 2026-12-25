@@ -228,6 +228,28 @@
           "maxLength": 64,
           "description": "Optional. The organization the agent stands in, an opaque id: the one the companion's workspace was last used under, else the platform's newest answer; absent when the companion knows none. A plugin that recorded another organization for its harness instance clears that instance before it answers a brief; an absent id is no change."
         },
+        "machine": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "denyRoots"
+          ],
+          "description": "Optional. What the companion knows of its machine that a plugin confining its harness must respect (#3673). Absent when it names nothing.",
+          "properties": {
+            "denyRoots": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 16,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "description": "Absolute folders a plugin never lets its harness read or write, beside its own fixed list: the folder the companion's own program runs from, when it lies in the person's home. A plugin that confines commands refuses an extra folder that is, holds or lies inside one."
+            }
+          }
+        },
         "harnessSettings": {
           "type": "object",
           "required": [

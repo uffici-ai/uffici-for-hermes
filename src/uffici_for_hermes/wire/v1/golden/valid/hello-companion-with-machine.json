@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "type": "hello",
+  "companionVersion": "0.27.0",
+  "features": [
+    "question",
+    "redelivery"
+  ],
+  "machine": {
+    "denyRoots": [
+      "/home/agent/bin"
+    ]
+  }
+}

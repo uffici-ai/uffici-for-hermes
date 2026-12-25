@@ -111,6 +111,7 @@ NOT_ATTACHED_REASONS = {
     "not_permitted": "this agent may not share files in this conversation",
     "file_too_large": "it is larger than Uffici accepts",
     "destination_refused": "Uffici would not store it",
+    "file_refused": "Uffici's file rules do not accept it (its type, size or contents)",
     "checksum_mismatch": "it changed while it was being sent",
     "size_mismatch": "it changed while it was being sent",
     "timed_out": "the upload did not finish in time",
