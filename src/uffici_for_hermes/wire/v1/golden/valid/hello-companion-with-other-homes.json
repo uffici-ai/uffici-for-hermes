@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "type": "hello",
+  "companionVersion": "0.28.0",
+  "machine": {
+    "denyRoots": [
+      "/home/agent/.uffici",
+      "/home/agent/.uffici-profiles",
+      "/home/agent/.uffici-profiles/other",
+      "/home/agent/.uffici-profiles/other/workspace-outside",
+      "/home/agent/.config/systemd/user",
+      "/home/agent/.ssh"
+    ]
+  }
+}
