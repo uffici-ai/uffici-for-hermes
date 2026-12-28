@@ -83,6 +83,16 @@ TRANSFER_WAIT_SECONDS = TRANSFER_DEADLINE_MS / 1000 + 10.0
 #: The most attachments one post carries (``post.schema.json``).
 MAX_POST_ATTACHMENTS = 20
 
+#: What a page an agent hands people must be: shown in a sandbox with no network, so
+#: everything it needs is inline. A verbatim copy of the platform's sentence, pinned from
+#: the platform's root; edit the platform's and mirror it.
+PAGE_FILE_GUIDANCE = (
+    "A web page (.html, .htm) or an SVG image (.svg) up to 5 MiB is accepted, and people "
+    "see it in a sandbox with no network: put every script, style, image and font inline "
+    "(data: URLs, never a link to another site), and start a page with <meta "
+    "charset=utf-8>."
+)
+
 #: A file name the wire accepts on an attachment (``post.schema.json``).
 MAX_NAME_CHARS = 255
 
@@ -318,7 +328,9 @@ def _schemas(workspace: Path | None) -> dict[str, dict[str, Any]]:
                 "`to` it is saved in Uffici Files at that path instead. local_path is "
                 "relative to the workspace (or an absolute path inside it): write the file "
                 "there first. Replacing a file already at `to` needs overwrite, and a person "
-                "approves it first. Answers the attachment or the saved path and the size." + where
+                "approves it first. Answers the attachment or the saved path and the size. "
+                + PAGE_FILE_GUIDANCE
+                + where
             ),
             "parameters": {
                 "type": "object",
