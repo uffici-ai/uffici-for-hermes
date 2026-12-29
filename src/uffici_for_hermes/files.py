@@ -93,6 +93,14 @@ PAGE_FILE_GUIDANCE = (
     "charset=utf-8>."
 )
 
+#: Where an upload is seen, the ACP plugin's sentence byte for byte (pinned at the root).
+UPLOAD_PLACE_GUIDANCE = (
+    "People find a folder's files on the Files page; a path under conversations/ is a "
+    "conversation's own files, which people see in that conversation and not on the Files "
+    "page (copy one into a folder to show it there). Tell the person which of the two you "
+    "saved it in."
+)
+
 #: A file name the wire accepts on an attachment (``post.schema.json``).
 MAX_NAME_CHARS = 255
 
@@ -329,6 +337,8 @@ def _schemas(workspace: Path | None) -> dict[str, dict[str, Any]]:
                 "relative to the workspace (or an absolute path inside it): write the file "
                 "there first. Replacing a file already at `to` needs overwrite, and a person "
                 "approves it first. Answers the attachment or the saved path and the size. "
+                + UPLOAD_PLACE_GUIDANCE
+                + " "
                 + PAGE_FILE_GUIDANCE
                 + where
             ),
