@@ -494,6 +494,24 @@ def test_a_release_fixture_without_a_summary_has_nothing_to_prove() -> None:
     assert e2e.summary_failures("", False) == []
 
 
+def test_the_brain_passes_on_the_system_side() -> None:
+    log = "\n".join(
+        [_mock("brain_system=False brain_user=False"), _mock("brain_system=True brain_user=False")]
+    )
+    assert e2e.brain_failures(log, True) == []
+
+
+def test_the_brain_fails_off_the_system_side_or_on_the_user_side() -> None:
+    never = _mock("brain_system=False brain_user=False")
+    assert "never reached" in " ".join(e2e.brain_failures(never, True))
+    user = _mock("brain_system=True brain_user=True")
+    assert "USER side" in " ".join(e2e.brain_failures(user, True))
+
+
+def test_a_release_fixture_without_a_brain_has_nothing_to_prove() -> None:
+    assert e2e.brain_failures("", False) == []
+
+
 MEMORY_FIXTURE = '{"memory": {"unavailableIn": ["onboarding"]}, "text": "[remember-this]"}'
 
 

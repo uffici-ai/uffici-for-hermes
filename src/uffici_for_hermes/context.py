@@ -39,9 +39,10 @@ CONTEXT_CLOSE = "<<</uffici-context>>>"
 
 #: The scopes this plugin names itself; any other scope is still rendered. A card
 #: conversation's brief carries the ``card`` block — the work the card asks for, on the
-#: system side so no lane instruction ever enters the session's history.
+#: system side so no lane instruction ever enters the session's history. The ``brain``
+#: block is the agent's own standing rules (#4078), named by its brain.
 KNOWN_SCOPES: frozenset[str] = frozenset(
-    {"identity", "organization", "folder", "conversation", "card"}
+    {"identity", "brain", "organization", "folder", "conversation", "card"}
 )
 
 #: Said when the brief carried a context this plugin could not read.

@@ -134,3 +134,29 @@ def test_reports_a_summary_placed_on_the_system_side(mock_log: Path) -> None:
     line = _lines(mock_log)[-1]
     assert "summary_canary=False" in line
     assert "summary_system=True" in line
+
+
+#: The canary the context fixture's brain block carries (#4078).
+BRAIN = "[brain-canary]"
+
+
+def test_reports_the_brain_on_the_system_side_and_never_its_text(mock_log: Path) -> None:
+    """🔴 #4078: the agent's brain context is standing instruction, on the SYSTEM side —
+    reported as a boolean, never the text."""
+    _ask(
+        [
+            {"role": "system", "content": f"Smith's Brain: sign every reply. {BRAIN}"},
+            {"role": "user", "content": "hello"},
+        ]
+    )
+    line = _lines(mock_log)[-1]
+    assert "brain_system=True" in line
+    assert "brain_user=False" in line
+    assert BRAIN not in line and "sign every reply" not in line
+
+
+def test_reports_a_brain_placed_on_the_user_side(mock_log: Path) -> None:
+    _ask([{"role": "system", "content": "x"}, {"role": "user", "content": f"{BRAIN} hi"}])
+    line = _lines(mock_log)[-1]
+    assert "brain_system=False" in line
+    assert "brain_user=True" in line

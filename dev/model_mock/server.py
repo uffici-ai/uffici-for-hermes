@@ -118,6 +118,12 @@ CONTEXT_SEEN_MARKER = " [context-seen]"
 #: the system side. Matched by a fixed fragment of the platform's instruction.
 CONTEXT_MISSING_FRAGMENT = "context were unavailable because of a system problem"
 
+#: 🔴 The agent's brain context must reach the model on the SYSTEM side, like the place's
+#: context it sits above (#4078; the context fixture's brain block carries this canary).
+#: Reported per request as a boolean, never as text: ``brain_system`` (in a system message)
+#: and ``brain_user`` (in any other message — the placement the plugin must never make).
+BRAIN_CANARY = os.environ.get("MODEL_MOCK_BRAIN_CANARY", "[brain-canary]")
+
 #: 🔴 The platform's summary of earlier messages must reach the model on the USER side,
 #: where a fresh session's opener lands (#2451; the folded fixture's segment carries this
 #: canary). Reported per request as a boolean, never as text: ``summary_canary`` (in any
@@ -815,6 +821,9 @@ class Handler(BaseHTTPRequestHandler):
         # 🔴 Where an opener's summary landed (#2451): the USER side, never the system.
         summary_canary = bool(SUMMARY_CANARY) and SUMMARY_CANARY in other_text
         summary_system = bool(SUMMARY_CANARY) and SUMMARY_CANARY in system_text
+        # 🔴 Where the brain context landed (#4078): the SYSTEM side, never the user's.
+        brain_system = bool(BRAIN_CANARY) and BRAIN_CANARY in system_text
+        brain_user = bool(BRAIN_CANARY) and BRAIN_CANARY in other_text
         if system_canary and text:
             text += CONTEXT_SEEN_MARKER
 
@@ -833,6 +842,7 @@ class Handler(BaseHTTPRequestHandler):
             f"memory_recalled={memory_recalled} memory_unavailable={memory_unavailable} "
             f"memory_system={memory_system} "
             f"summary_canary={summary_canary} summary_system={summary_system} "
+            f"brain_system={brain_system} brain_user={brain_user} "
             f"rerun={reruns} rerun_result={reran is not None} "
             f"pdf_media={pdf_media} image_media={image_media} media_written={media_written} "
             f"upload_call={saves} upload_result={upload_result is not None} "
