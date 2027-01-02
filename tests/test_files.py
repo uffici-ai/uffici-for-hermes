@@ -241,7 +241,10 @@ def test_the_hello_names_the_workspace_only_beside_files() -> None:
 def test_the_hello_asks_for_prefetch_with_hermess_budget() -> None:
     """🔴 Requirement 5: the plugin asks; the companion knows nothing about Hermes."""
     assert PREFETCH_MAX_BYTES == 25 * 1024 * 1024
-    assert adapter_module.CAPABILITIES == {"prefetchAttachments": {"maxBytes": PREFETCH_MAX_BYTES}}
+    assert adapter_module.CAPABILITIES == {
+        "prefetchAttachments": {"maxBytes": PREFETCH_MAX_BYTES},
+        "brainRecall": True,
+    }
     hello = plugin_hello("t", "0.21.5", "1.0.0", 1000, capabilities=adapter_module.CAPABILITIES)
     shape = golden("hello-plugin-with-capabilities")["capabilities"]
     assert set(hello["capabilities"]) == set(shape)

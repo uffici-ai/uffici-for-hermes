@@ -124,6 +124,16 @@ def test_a_recall_renders_each_hit_with_its_level_and_urn_under_one_heading() ->
     ]
 
 
+def test_a_brain_hit_reads_as_the_agents_own_brain() -> None:
+    """#4165: a hit from the agent's brain is named as its own, never by an id."""
+    hit = {**LEVELS["hits"][0], "level": "brain"}
+    text, count = render_recall({"hits": [hit], "degraded": False})
+    assert count == 1
+    assert text.splitlines()[1] == (
+        f"- [your brain] The Lisbon client is now invoiced on the 10th. ({FACT})"
+    )
+
+
 def test_the_rendered_recall_carries_no_fence_hermes_adds_its_own() -> None:
     text, _ = render_recall(LEVELS)
     assert "<memory-context>" not in text and "</memory-context>" not in text

@@ -34,8 +34,10 @@
             "enum": [
               "conversation",
               "folder",
-              "organization"
-            ]
+              "organization",
+              "brain"
+            ],
+            "description": "Where the memory lives. `brain`: the agent's own brain (#4165), answered only to a plugin that declared `brainRecall`."
           },
           "distance": {
             "type": [

@@ -90,6 +90,25 @@ def test_a_card_block_renders_as_a_first_class_section() -> None:
     assert text in rendered
 
 
+def test_a_brain_block_renders_as_a_first_class_section() -> None:
+    """#4078: the agent's brain is a known scope — headed by its name alone, between the
+    identity and the organization, in the order the platform sent."""
+    rendered = render_context(
+        {
+            "blocks": [
+                {"name": "Identity", "scope": "identity", "tokens": 3, "text": "You are an AI."},
+                {"name": "Smith's Brain", "scope": "brain", "tokens": 4, "text": "Sign as Smith."},
+                {"name": "Organization", "scope": "organization", "tokens": 2, "text": "Be kind."},
+            ],
+            "tokens": 9,
+            "bounded": False,
+        }
+    )
+    assert rendered is not None
+    headings = [line for line in rendered.split("\n") if line.startswith("## ")]
+    assert headings == ["## Identity", "## Smith's Brain", "## Organization"]
+
+
 def test_no_context_renders_nothing() -> None:
     assert render_context(None) is None
 

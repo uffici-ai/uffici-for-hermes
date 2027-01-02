@@ -311,7 +311,9 @@ FEATURE_REDELIVERY = "redelivery"
 #: What this plugin asks the companion to do for Hermes (#2674): prefetch a brief's
 #: attachments into the workspace, so a person's file is a local file Hermes can show the
 #: model. The budget is the plugin's, justified beside ``PREFETCH_MAX_BYTES``.
-CAPABILITIES = {"prefetchAttachments": {"maxBytes": PREFETCH_MAX_BYTES}}
+#: ``brainRecall`` (#4165): every recall reaches the agent's own brain too, where
+#: Uffici answers it; a hit from it names level ``brain``.
+CAPABILITIES = {"prefetchAttachments": {"maxBytes": PREFETCH_MAX_BYTES}, "brainRecall": True}
 
 #: How long Hermes's startup resume waits for the companion's hello before deciding.
 HELLO_WAIT_SECONDS = 10.0
