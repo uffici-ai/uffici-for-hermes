@@ -153,3 +153,40 @@ def test_reports_the_outage_sentence_inside_the_fence(mock_log: Path) -> None:
     ask([{"role": "user", "content": UNAVAILABLE}])
     first, second = lines(mock_log, 2)
     assert "memory_unavailable=True" in first and "memory_unavailable=False" in second
+
+
+BRAIN_MEMORY = "[brain-memory-canary]"
+
+
+def test_reports_a_brain_memory_recalled_as_the_agents_brain(mock_log: Path) -> None:
+    """#4165: the canary inside the fence, on a line named as the agent's brain."""
+    ask(
+        [
+            {
+                "role": "user",
+                "content": "q\n\n" + fenced(f"- [your brain] Check the pump. {BRAIN_MEMORY}"),
+            }
+        ]
+    )
+    (line,) = lines(mock_log, 1)
+    assert "brain_recalled=True" in line
+    assert BRAIN_MEMORY not in mock_log.read_text()
+
+
+def test_a_brain_memory_without_its_label_is_not_a_brain_recall(mock_log: Path) -> None:
+    ask(
+        [
+            {
+                "role": "user",
+                "content": "q\n\n" + fenced(f"- [organization] Check the pump. {BRAIN_MEMORY}"),
+            }
+        ]
+    )
+    (line,) = lines(mock_log, 1)
+    assert "brain_recalled=False" in line
+
+
+def test_a_brain_memory_outside_the_fence_is_not_a_recall(mock_log: Path) -> None:
+    ask([{"role": "user", "content": f"- [your brain] Check the pump. {BRAIN_MEMORY}"}])
+    (line,) = lines(mock_log, 1)
+    assert "brain_recalled=False" in line

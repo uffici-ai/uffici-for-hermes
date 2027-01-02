@@ -195,6 +195,25 @@ def brain_failures(mock_log: str, fixture_has_brain: bool) -> list[str]:
     return failures
 
 
+#: A brain memory recalled, as the mock prints it per completion: a boolean, never
+#: text (#4165): a memory of the agent's own brain came back named as its brain.
+MOCK_BRAIN_RECALLED = "brain_recalled=True"
+
+#: The canary the fixture's scripted brain memory carries.
+BRAIN_MEMORY_CANARY = "[brain-memory-canary]"
+
+
+def brain_recall_failures(mock_log: str, fixture_has_brain_memory: bool) -> list[str]:
+    """Why the agent's brain memory was not recalled as it must; empty for a pass.
+
+    Judged only when the release's fixture DECLARES a brain memory (its canary): a
+    companion released before brain recall has nothing to prove here.
+    """
+    if not fixture_has_brain_memory or MOCK_BRAIN_RECALLED in mock_log:
+        return []
+    return ["a brain memory never came back inside <memory-context> named as the agent's brain"]
+
+
 #: Where a recall landed, as the mock prints it per completion — booleans, never text.
 MOCK_MEMORY_RECALLED = "memory_recalled=True"
 MOCK_MEMORY_UNAVAILABLE = "memory_unavailable=True"
@@ -775,6 +794,7 @@ def run(version: str, fixture_dir: Path) -> None:
             + context_failures(container_logs(mock), CONTEXT_CANARY in fixture_text)
             + summary_failures(container_logs(mock), SUMMARY_CANARY in fixture_text)
             + brain_failures(container_logs(mock), BRAIN_CANARY in fixture_text)
+            + brain_recall_failures(container_logs(mock), BRAIN_MEMORY_CANARY in fixture_text)
             + memory_failures(container_logs(mock), fixture_text, builtin_memory_files(hermes))
             + file_failures(container_logs(mock), fixture_text, lines)
         )

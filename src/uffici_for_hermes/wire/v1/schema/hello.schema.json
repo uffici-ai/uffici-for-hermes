@@ -143,6 +143,10 @@
               "type": "boolean",
               "description": "Resolve every `files.download` and `files.upload` path inside the folder that belongs to the request's conversation — `<workspace>/conversations/<conversationId>/`, the conversation taken from the companion's own record of the request — and refuse any path outside it; a download by attachment lands at `<folder>/<attachmentId>-<name>`, one by Files path at `<folder>/files/<path>`, and every `localPath` on the wire is relative to the folder. Answered with `files.folder`. Honoured only when the companion's hello lists `conversationFolders`. Absent or false: today's single workspace."
             },
+            "brainRecall": {
+              "type": "boolean",
+              "description": "Ask for every `memory.recall` to reach the agent's own brain as well as the place it answers at: a hit may then carry level `brain`. Honoured only where Uffici answers brain hits; the plugin needs no other change, and a plugin that does not declare it never sees a `brain` hit. Absent or false: the place's memories alone."
+            },
             "harnessSettings": {
               "type": "object",
               "description": "Relay the agent's harness settings, as Uffici saved them, to this plugin: the companion's hello then carries `harnessSettings` once the block is known, and a `settings` frame follows every block that changes. The companion never reads a key of it. An empty object; any key inside it is ignored. Absent: the plugin is sent neither the field nor the frame."

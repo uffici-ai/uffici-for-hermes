@@ -123,6 +123,9 @@ CONTEXT_MISSING_FRAGMENT = "context were unavailable because of a system problem
 #: Reported per request as a boolean, never as text: ``brain_system`` (in a system message)
 #: and ``brain_user`` (in any other message — the placement the plugin must never make).
 BRAIN_CANARY = os.environ.get("MODEL_MOCK_BRAIN_CANARY", "[brain-canary]")
+#: #4165: a memory of the agent's own brain, recalled and named as the agent's brain.
+BRAIN_MEMORY_CANARY = os.environ.get("MODEL_MOCK_BRAIN_MEMORY_CANARY", "[brain-memory-canary]")
+BRAIN_MEMORY_LABEL = "[your brain]"
 
 #: 🔴 The platform's summary of earlier messages must reach the model on the USER side,
 #: where a fresh session's opener lands (#2451; the folded fixture's segment carries this
@@ -824,6 +827,13 @@ class Handler(BaseHTTPRequestHandler):
         # 🔴 Where the brain context landed (#4078): the SYSTEM side, never the user's.
         brain_system = bool(BRAIN_CANARY) and BRAIN_CANARY in system_text
         brain_user = bool(BRAIN_CANARY) and BRAIN_CANARY in other_text
+        # 🔴 A brain memory recalled (#4165): inside the recall fence, named as the
+        # agent's own brain on the same line. Never text.
+        brain_recalled = bool(BRAIN_MEMORY_CANARY) and any(
+            BRAIN_MEMORY_CANARY in line and BRAIN_MEMORY_LABEL in line
+            for block in recalled_blocks
+            for line in block.splitlines()
+        )
         if system_canary and text:
             text += CONTEXT_SEEN_MARKER
 
@@ -843,6 +853,7 @@ class Handler(BaseHTTPRequestHandler):
             f"memory_system={memory_system} "
             f"summary_canary={summary_canary} summary_system={summary_system} "
             f"brain_system={brain_system} brain_user={brain_user} "
+            f"brain_recalled={brain_recalled} "
             f"rerun={reruns} rerun_result={reran is not None} "
             f"pdf_media={pdf_media} image_media={image_media} media_written={media_written} "
             f"upload_call={saves} upload_result={upload_result is not None} "

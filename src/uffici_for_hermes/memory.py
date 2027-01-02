@@ -127,6 +127,15 @@ _ART5 = (
     "deadlines, where things are — never an appraisal, rating or judgement of a person."
 )
 
+#: How a hit's level reads to the agent (#4165): a brain hit is the agent's OWN brain,
+#: never named by the brain's id or its name.
+BRAIN_LEVEL_LABEL = "your brain"
+
+
+def _level_label(level: str) -> str:
+    return BRAIN_LEVEL_LABEL if level == "brain" else level
+
+
 #: The four tools, in the OpenAI function shape Hermes registers. 🔴 Each description says
 #: whose memory this is and which URN types it accepts (#2048).
 TOOL_SCHEMAS: dict[str, dict[str, Any]] = {
@@ -134,8 +143,8 @@ TOOL_SCHEMAS: dict[str, dict[str, Any]] = {
         "name": "uffici_recall",
         "description": (
             "Search this organization's Uffici memory for facts relevant to a query: the "
-            "organization, the folders this conversation sits in, and this conversation. "
-            "Each hit names its level and its fact URN; the closest "
+            "organization, the folders this conversation sits in, this conversation, and "
+            "your own brain. Each hit names its level and its fact URN; the closest "
             "level wins when two say the same thing. Relevant memory is already recalled "
             "before each turn — use this to look for something else."
         ),
@@ -349,7 +358,7 @@ def render_recall(payload: Any) -> tuple[str, int] | None:
         if not (isinstance(level, str) and isinstance(urn, str) and isinstance(text, str)):
             return None
         first, *rest = text.strip().splitlines() or [""]
-        lines.append(f"- [{level}] {first} ({urn})")
+        lines.append(f"- [{_level_label(level)}] {first} ({urn})")
         # A fact's later lines stay under its bullet, so Hermes's de-duplication of
         # repeated recall bullets never splits one fact.
         lines.extend(f"  {line}" for line in rest)

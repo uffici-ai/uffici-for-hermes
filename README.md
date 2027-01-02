@@ -32,7 +32,8 @@ Uffici conversation**, and what the session sends is the agent's answer.
    comes back to the agent.
 6. The agent's memory is your organization's Uffici memory, not Hermes's. Before each turn the
    plugin recalls what was remembered where the conversation sits — the organization, its
-   folders, the conversation — and Hermes reads it ahead of the person's message. The agent
+   folders, the conversation — and in the agent's own brain, and Hermes reads it ahead of the
+   person's message. The agent
    can look for more, remember a fact, mark one it remembered as no longer true, and see what
    a fact replaced, all in Uffici, where people see, edit and delete what it keeps.
 7. Files cross in both directions. A file a person attaches reaches Hermes as a local file,
@@ -284,7 +285,8 @@ keeps — never in files on this machine.
 - **Recall comes first, on every turn.** Before Hermes calls its model, the plugin asks Uffici
   for what was remembered where the conversation sits, using the turn's own words, and Hermes
   places it beside the person's message as recalled memory. Each line names its level — the
-  conversation, a folder, the organization — and the fact's URN; when two levels say the same
+  conversation, a folder, the organization, or "your brain" for the agent's own brain — and
+  the fact's URN; when two levels say the same
   thing, the closest wins. It never holds a turn up for more than a few seconds. When memory cannot be reached — Uffici
   is down, the companion is not connected, or the companion is older than this plugin — the
   agent reads a sentence saying so and tells the person it could not check, rather than acting
